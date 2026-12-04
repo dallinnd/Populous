@@ -1,313 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blank Phrase Game</title>
-    <style>
-        :root {
-            --bg-color: #f4f6f8;
-            --card-bg: #ffffff;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-            --text-color: #1f2937;
-            --border-color: #e5e7eb;
-            --accent-color: #10b981;
-            --accent-hover: #059669;
-            --danger-color: #ef4444;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        h1, h2 {
-            text-align: center;
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-
-        button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.2s;
-        }
-
-        button:hover {
-            background-color: var(--primary-hover);
-        }
-
-        button.secondary {
-            background-color: var(--accent-color);
-        }
-
-        button.secondary:hover {
-            background-color: var(--accent-hover);
-        }
-
-        button.danger {
-            background-color: var(--danger-color);
-        }
-
-        .game-list-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .game-list-item:last-child {
-            border-bottom: none;
-        }
-
-        .row-entry {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-            align-items: center;
-        }
-
-        input[type="text"] {
-            flex-grow: 1;
-            padding: 8px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-        }
-
-        .point-btn {
-            background-color: #e5e7eb;
-            color: var(--text-color);
-            border: 1px solid #d1d5db;
-            padding: 8px 12px;
-            cursor: pointer;
-            border-radius: 4px;
-        }
-
-        .point-btn.active-1 {
-            background-color: #93c5fd;
-            border-color: #3b82f6;
-        }
-
-        .point-btn.active-3 {
-            background-color: #6ee7b7;
-            border-color: #10b981;
-        }
-
-        .total-score {
-            font-size: 20px;
-            font-weight: bold;
-            text-align: right;
-            margin: 20px 0;
-        }
-
-        .add-controls {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .hidden {
-            display: none;
-        }
-    </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f5f0">
+<title>Populous</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#25263b;background:#f7f5f0;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #5544ba;outline-offset:3px}.app{max-width:680px;margin:auto;padding:30px 20px 190px}.brand{font-weight:900;letter-spacing:-.07em;font-size:34px;color:#31275b}.brand span{color:#ed9350}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:11px;color:#777486}.intro{margin:35px 0 26px}.intro h1{font-size:clamp(34px,8vw,48px);letter-spacing:-.05em;line-height:1.05;margin:8px 0}.muted{color:#777486}.home-heading{display:flex;align-items:end;justify-content:space-between;margin:32px 0 14px}.home-heading h2{margin:0;font-size:20px}.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-card{background:white;border:1px solid #ebe8e2;border-radius:19px;padding:18px;min-height:150px;display:flex;flex-direction:column;align-items:stretch;box-shadow:0 5px 18px #29224408}.game-open{border:0;background:none;text-align:left;padding:0;color:inherit;flex:1}.game-open strong{font-size:18px;display:block;margin-bottom:7px}.game-open small{color:#777486}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.score-badge{background:#f1eefc;color:#5541a1;border-radius:99px;padding:5px 10px;font-weight:800;font-size:13px}.delete-game,.delete-entry{border:0;background:none;color:#8a8491;padding:6px;font-size:13px}.empty{border:1px dashed #d9d3ca;border-radius:20px;text-align:center;padding:38px 20px;color:#777486;grid-column:1/-1;background:#fffaf5}.empty strong{display:block;color:#353044;font-size:17px;margin-bottom:6px}.game-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 25px}.game-head h1{margin:4px 0;font-size:29px;letter-spacing:-.04em}.entries{display:grid;gap:12px}.entry{background:white;border:1px solid #ebe8e2;border-radius:18px;padding:17px;box-shadow:0 4px 14px #29224408;touch-action:pan-y}.entry-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:850}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.green .dot,.add-green{background:#5ba974}.orange .dot,.add-orange{background:#e7974d}.purple .dot,.add-purple{background:#9373cb}.green .label{color:#378452}.orange .label{color:#bb6c27}.purple .label{color:#7652ae}.phrase{width:100%;border:0;border-bottom:1px solid #e7e3df;padding:12px 0;font-size:18px;color:#282537;background:transparent;outline-offset:0}.phrase::placeholder{color:#b5b0b1}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}.choice{background:#f6f5f4;border:1px solid transparent;border-radius:10px;padding:10px 4px;color:#585364;font-size:12px;font-weight:700}.choice small{display:block;font-size:11px;font-weight:600;color:#898392;margin-top:2px}.choice.selected{background:#eeeafa;border-color:#8c75c1;color:#4c387c}.entry-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#8b8791;font-size:12px}.entry-score{font-weight:800;color:#454053}.dock{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid #eae6e1;box-shadow:0 -7px 30px #2922440b;padding:13px 20px calc(14px + env(safe-area-inset-bottom));z-index:2}.dock-inner{max-width:640px;margin:auto}.add-title{text-align:center;margin:0 0 8px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800;color:#85808a}.add-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.add-row button{border:0;color:white;border-radius:11px;padding:11px 5px;font-weight:800;font-size:13px}.bottom-row{display:flex;align-items:center;justify-content:space-between;margin-top:13px}.home-button{background:none;border:0;color:#615b6c;display:flex;align-items:center;gap:7px;padding:6px 0;font-size:13px;font-weight:750}.home-button svg{width:21px;height:21px}.total{text-align:right;font-weight:850;font-size:24px;line-height:1}.total small{display:block;font-size:10px;color:#88818e;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}.new-game{width:100%;border:0;border-radius:13px;background:#443576;color:white;padding:15px;font-weight:800}.hidden{display:none!important}.hint{font-size:12px;color:#98919a;margin:15px 0;text-align:center}.legacy{font-size:12px;color:#777486;margin-top:10px}@media(max-width:380px){.games{grid-template-columns:1fr}.app{padding-left:15px;padding-right:15px}.choice{font-size:11px}}
+</style>
 </head>
-<body>
-
-<div class="container">
-    <!-- Home Screen -->
-    <div id="home-screen" class="card">
-        <h1>Blank Phrase Games</h1>
-        <div style="text-align: center; margin-bottom: 20px;">
-            <button onclick="startNewGame()">Start New Game</button>
-        </div>
-        <h2>Saved Games</h2>
-        <div id="game-list"></div>
-    </div>
-
-    <!-- Game Screen -->
-    <div id="game-screen" class="card hidden">
-        <button onclick="showHome()">← Back to Home</button>
-        <h2 id="game-title">Game</h2>
-        
-        <div id="entries-container"></div>
-
-        <div class="add-controls">
-            <button class="secondary" onclick="addRows(1)">+1 Line</button>
-            <button class="secondary" onclick="addRows(5)">+5 Lines</button>
-            <button class="secondary" onclick="addRows(10)">+10 Lines</button>
-        </div>
-
-        <div class="total-score">Total Score: <span id="total-score">0</span></div>
-    </div>
-</div>
-
+<body><main class="app"><div class="brand">populous<span>.</span></div>
+<section id="home"><div class="intro"><div class="eyebrow">A little wordplay, a lot of fun</div><h1>Let’s play<br>Populous.</h1><p class="muted">Your games, all in one place.</p></div><div class="home-heading"><h2>Your games</h2><span id="game-count" class="muted"></span></div><div id="games" class="games"></div></section>
+<section id="game" class="hidden"><div class="game-head"><div><div class="eyebrow">Your scorecard</div><h1 id="game-title"></h1><div id="game-date" class="muted"></div></div></div><div id="entries" class="entries"></div><p id="game-hint" class="hint">Swipe a tile left to delete it, or use Delete.</p></section></main>
+<footer class="dock"><div class="dock-inner"><div id="home-dock"><button class="new-game" id="new-game">+ &nbsp; Start New Game</button></div><div id="game-dock" class="hidden"><p class="add-title">Add a phrase</p><div class="add-row"><button class="add-green" data-color="green">+ Green</button><button class="add-orange" data-color="orange">+ Orange</button><button class="add-purple" data-color="purple">+ Purple</button></div><div class="bottom-row"><button class="home-button" id="home-button" aria-label="Return to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg>Home</button><div class="total"><small>Game total</small><span id="total">0</span></div></div></div></div></footer>
 <script>
-    let games = JSON.parse(localStorage.getItem('blankPhraseGames')) || [];
-    let currentGameIndex = null;
-
-    function saveGames() {
-        localStorage.setItem('blankPhraseGames', JSON.stringify(games));
-    }
-
-    function showHome() {
-        document.getElementById('home-screen').classList.remove('hidden');
-        document.getElementById('game-screen').classList.add('hidden');
-        renderGameList();
-    }
-
-    function renderGameList() {
-        const listContainer = document.getElementById('game-list');
-        listContainer.innerHTML = '';
-
-        if (games.length === 0) {
-            listContainer.innerHTML = '<p style="text-align: center;">No saved games yet.</p>';
-            return;
-        }
-
-        games.forEach((game, index) => {
-            const div = document.createElement('div');
-            div.className = 'game-list-item';
-            div.innerHTML = `
-                <div>
-                    <strong>Game</strong><br>
-                    <small>${game.date}</small>
-                </div>
-                <div>
-                    <span>Score: ${game.totalScore}</span>
-                    <button onclick="openGame(${index})" style="margin-left: 10px;">Open</button>
-                    <button class="danger" onclick="deleteGame(${index})" style="margin-left: 5px;">Delete</button>
-                </div>
-            `;
-            listContainer.appendChild(div);
-        });
-    }
-
-    function startNewGame() {
-        const now = new Date();
-        const dateString = now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + 
-                           ' at ' + now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-        
-        const initialEntries = [];
-        for (let i = 0; i < 20; i++) {
-            initialEntries.push({ text: '', points: 0 });
-        }
-
-        const newGame = {
-            date: dateString,
-            entries: initialEntries,
-            totalScore: 0
-        };
-
-        games.push(newGame);
-        saveGames();
-        openGame(games.length - 1);
-    }
-
-    function openGame(index) {
-        currentGameIndex = index;
-        document.getElementById('home-screen').classList.add('hidden');
-        document.getElementById('game-screen').classList.remove('hidden');
-        renderGame();
-    }
-
-    function deleteGame(index) {
-        games.splice(index, 1);
-        saveGames();
-        renderGameList();
-    }
-
-    function renderGame() {
-        const game = games[currentGameIndex];
-        document.getElementById('game-title').innerText = `Game - ${game.date}`;
-        const container = document.getElementById('entries-container');
-        container.innerHTML = '';
-
-        game.entries.forEach((entry, idx) => {
-            const row = document.createElement('div');
-            row.className = 'row-entry';
-
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.placeholder = `Entry ${idx + 1}`;
-            input.value = entry.text;
-            input.oninput = (e) => updateEntryText(idx, e.target.value);
-
-            const btn1 = document.createElement('button');
-            btn1.innerText = '1 Pt';
-            btn1.className = `point-btn ${entry.points === 1 ? 'active-1' : ''}`;
-            btn1.onclick = () => setPoints(idx, 1);
-
-            const btn3 = document.createElement('button');
-            btn3.innerText = '3 Pts';
-            btn3.className = `point-btn ${entry.points === 3 ? 'active-3' : ''}`;
-            btn3.onclick = () => setPoints(idx, 3);
-
-            row.appendChild(input);
-            row.appendChild(btn1);
-            row.appendChild(btn3);
-            container.appendChild(row);
-        });
-
-        calculateTotalScore();
-    }
-
-    function updateEntryText(index, text) {
-        games[currentGameIndex].entries[index].text = text;
-        saveGames();
-    }
-
-    function setPoints(index, points) {
-        const currentPoints = games[currentGameIndex].entries[index].points;
-        if (currentPoints === points) {
-            games[currentGameIndex].entries[index].points = 0;
-        } else {
-            games[currentGameIndex].entries[index].points = points;
-        }
-        saveGames();
-        renderGame();
-    }
-
-    function addRows(count) {
-        for (let i = 0; i < count; i++) {
-            games[currentGameIndex].entries.push({ text: '', points: 0 });
-        }
-        saveGames();
-        renderGame();
-    }
-
-    function calculateTotalScore() {
-        const game = games[currentGameIndex];
-        const total = game.entries.reduce((sum, entry) => sum + entry.points, 0);
-        game.totalScore = total;
-        document.getElementById('total-score').innerText = total;
-        saveGames();
-    }
-
-    // Initial render on load
-    showHome();
-</script>
-
-</body>
-</html>
+(()=>{'use strict';
+const KEY='populousGames_v1', LEGACY='blankPhraseGames';
+const scores={green:[3,1,0],orange:[5,2,0],purple:[5,1,-2]};
+const labels=['1 Other','>1 Other','No One'];
+let games=[];let current=null;
+const $=id=>document.getElementById(id);
+const uid=()=>globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+try { const data=JSON.parse(localStorage.getItem(KEY)||'null'); if(Array.isArray(data)) games=data; else {const old=JSON.parse(localStorage.getItem(LEGACY)||'[]'); if(Array.isArray(old)) games=old.map((g,i)=>({id:uid(),name:'Game '+(i+1),date:g.date||'',entries:(g.entries||[]).filter(e=>e.text || e.points).map(e=>({id:uid(),text:e.text||'',legacyPoints:Number(e.points)||0}))})); if(games.length) localStorage.setItem(KEY,JSON.stringify(games));} } catch(e){console.error('Could not load saved games',e);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(games));}catch(e){alert('This game could not be saved on this device. Please check your browser storage settings.');}}
+function points(e){return e.color && Number.isInteger(e.match) ? scores[e.color][e.match] : (e.legacyPoints||0)}
+function total(g){return g.entries.reduce((n,e)=>n+points(e),0)}
+function showHome(){current=null;$('home').classList.remove('hidden');$('game').classList.add('hidden');$('home-dock').classList.remove('hidden');$('game-dock').classList.add('hidden');renderHome()}
+function renderHome(){const list=$('games');list.replaceChildren();$('game-count').textContent=games.length+' '+(games.length===1?'game':'games');if(!games.length){const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<strong>No games yet</strong>Start a new game and let the guessing begin.';list.append(empty);return} [...games].reverse().forEach(g=>{const card=document.createElement('article');card.className='game-card';const open=document.createElement('button');open.className='game-open';const name=document.createElement('strong');name.textContent=g.name;const date=document.createElement('small');date.textContent=g.date;open.append(name,date);open.onclick=()=>openGame(g.id);const bottom=document.createElement('div');bottom.className='card-bottom';const score=document.createElement('span');score.className='score-badge';score.textContent=total(g)+' pts';const del=document.createElement('button');del.className='delete-game';del.textContent='Delete';del.setAttribute('aria-label','Delete '+g.name);del.onclick=()=>{if(confirm('Delete '+g.name+' and all its phrases?')){games=games.filter(x=>x.id!==g.id);save();renderHome()}};bottom.append(score,del);card.append(open,bottom);list.append(card)})}
+function openGame(id){current=games.find(g=>g.id===id);if(!current)return;$('home').classList.add('hidden');$('game').classList.remove('hidden');$('home-dock').classList.add('hidden');$('game-dock').classList.remove('hidden');renderGame()}
+function updateTotal(){$('total').textContent=total(current)}
+function removeEntry(id){if(confirm('Delete this phrase?')){current.entries=current.entries.filter(e=>e.id!==id);save();renderGame()}}
+function renderGame(focusId){$('game-title').textContent=current.name;$('game-date').textContent=current.date;const container=$('entries');container.replaceChildren();if(!current.entries.length){const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<strong>Ready for your first phrase?</strong>Choose a color below to add a tile.';container.append(empty)}current.entries.forEach((entry,i)=>{const tile=document.createElement('article');tile.className='entry '+(entry.color||'');const top=document.createElement('div');top.className='entry-top';const label=document.createElement('span');label.className='label';if(entry.color){const dot=document.createElement('span');dot.className='dot';label.append(dot,document.createTextNode(entry.color+' · Phrase '+(i+1)))}else label.textContent='Previous game · Phrase '+(i+1);const del=document.createElement('button');del.className='delete-entry';del.textContent='Delete';del.setAttribute('aria-label','Delete phrase '+(i+1));del.onclick=()=>removeEntry(entry.id);top.append(label,del);const input=document.createElement('input');input.className='phrase';input.type='text';input.placeholder='Enter a phrase';input.value=entry.text;input.setAttribute('aria-label','Phrase '+(i+1));input.oninput=()=>{entry.text=input.value;save()};tile.append(top,input);if(entry.color){const choices=document.createElement('div');choices.className='choices';labels.forEach((label,i)=>{const btn=document.createElement('button');btn.className='choice'+(entry.match===i?' selected':'');btn.setAttribute('aria-pressed',String(entry.match===i));btn.textContent=label;const small=document.createElement('small');small.textContent=(scores[entry.color][i]>0?'+':'')+scores[entry.color][i]+' pts';btn.append(small);btn.onclick=()=>{entry.match=entry.match===i?null:i;save();renderGame()};choices.append(btn)});tile.append(choices)}else{const note=document.createElement('div');note.className='legacy';note.textContent='Saved from your previous scorekeeper.';tile.append(note)}const foot=document.createElement('div');foot.className='entry-foot';const status=document.createElement('span');status.textContent=entry.color && entry.match==null?'Choose a match':'Points earned';const score=document.createElement('span');score.className='entry-score';score.textContent=(points(entry)>0?'+':'')+points(entry)+' pts';foot.append(status,score);tile.append(foot);let startX=0,startY=0;tile.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});tile.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(dx< -70 && Math.abs(dx)>Math.abs(dy)*1.5)removeEntry(entry.id)},{passive:true});container.append(tile);if(focusId===entry.id){requestAnimationFrame(()=>{input.focus();input.scrollIntoView({block:'center',behavior:'smooth'})})}});$('game-hint').hidden=!current.entries.length;updateTotal()}
+$('new-game').onclick=()=>{const d=new Date();const g={id:uid(),name:'Game '+(games.length+1),date:d.toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}),entries:[]};games.push(g);save();openGame(g.id)};
+$('home-button').onclick=showHome;document.querySelectorAll('[data-color]').forEach(btn=>btn.onclick=()=>{const entry={id:uid(),color:btn.dataset.color,text:'',match:null};current.entries.push(entry);save();renderGame(entry.id)});showHome();
+})();
+</script></body></html>
